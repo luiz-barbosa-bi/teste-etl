@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Movimentações RH</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">RH</div>
+        <div>
+          <h1>CETRAL RH</h1>
+          <p>Painel local para consulta, filtro, edição e exportação das movimentações do Excel.</p>
+        </div>
+      </div>
+
+      <section class="side-card">
+        <h3>Planilhas</h3>
+        <div id="sheetButtons"></div>
+      </section>
+
+      <section class="side-card">
+        <h3>Ações rápidas</h3>
+        <button class="action-btn" id="btnNovo">+ Novo registro</button>
+        <button class="action-btn primary" id="btnSalvar">Salvar movimentações desta sessão</button>
+        <button class="action-btn info" id="btnDesfazer">Desfazer última ação</button>
+        <button class="action-btn light" id="btnLimparFiltros">Limpar filtros e voltar ao padrão</button>
+        <button class="action-btn secondary" id="btnRecarregar">Recarregar dados originais da planilha</button>
+        <button class="action-btn warning" id="btnExportar">Exportar CSV da visão atual</button>
+      </section>
+
+      <section class="side-card">
+        <h3>Guia rápido</h3>
+        <small>
+          <strong>Salvar movimentações desta sessão</strong> guarda no navegador deste computador as edições, inclusões e exclusões feitas por você.<br><br>
+          <strong>Recarregar dados originais da planilha</strong> apaga as alterações locais e volta ao conteúdo original do Excel enviado.<br><br>
+          <strong>Desfazer última ação</strong> funciona como um ctrl+z local para a última edição, inclusão ou exclusão feita na sessão atual.<br><br>
+          <strong>Ordenação</strong> pode ser feita clicando no nome das colunas da tabela: 1 clique crescente, 2 cliques decrescente, 3 cliques volta ao padrão.
+        </small>
+      </section>
+    </aside>
+
+    <main class="main">
+      <section class="header">
+        <h2 id="pageTitle">Central de Movimentação — Alterações Internas</h2>
+        <p id="pageSubtitle">Indicadores e tabela pensados para facilitar a leitura do RH.</p>
+      </section>
+
+      <section class="kpis" id="kpis"></section>
+
+      <section class="toolbar">
+        <div class="toolbar-top">
+          <div>
+            <h3>Filtros inteligentes</h3>
+            <p>Pesquise, filtre por período, ordene colunas e volte rapidamente ao estado normal quando precisar.</p>
+          </div>
+          <div class="badge-info" id="filterSummary">Sem filtros aplicados</div>
+        </div>
+
+        <div class="filters filters-5">
+          <div class="field field-wide">
+            <label for="searchInput">Busca geral</label>
+            <input id="searchInput" class="input" placeholder="Digite colaborador, gestor, setor, BU, e-mail..." />
+          </div>
+          <div class="field">
+            <label for="columnSelect">Coluna</label>
+            <select id="columnSelect" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="valueSelect">Valor</label>
+            <select id="valueSelect" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="periodStart">Período inicial</label>
+            <input id="periodStart" class="input" type="month" />
+          </div>
+          <div class="field">
+            <label for="periodEnd">Período final</label>
+            <input id="periodEnd" class="input" type="month" />
+          </div>
+        </div>
+
+        <div class="filters filters-bottom">
+          <div class="field small-field">
+            <label for="pageSizeSelect">Linhas por página</label>
+            <select id="pageSizeSelect" class="select">
+              <option>10</option>
+              <option selected>20</option>
+              <option>30</option>
+              <option>50</option>
+              <option>100</option>
+            </select>
+          </div>
+          <div class="field sort-help">
+            <label>Ordenação</label>
+            <div class="sort-note">Clique no nome da coluna para alternar entre ordem crescente, decrescente e padrão.</div>
+          </div>
+        </div>
+
+        <div class="actions-inline">
+          <button class="btn gray" id="btnAplicarPadrao">Mostrar visão padrão</button>
+          <button class="btn outline" id="btnLimparTodos">Limpar filtros</button>
+        </div>
+
+        <div class="notice">
+          Este painel foi simplificado para o RH: os indicadores sempre consideram a <strong>aba atual</strong> e, quando você usar o filtro de período, passam a considerar exatamente o intervalo selecionado. O card <strong>Saldo do período</strong> representa <strong>admissões menos desligamentos</strong> dentro desse recorte.
+        </div>
+      </section>
+
+      <section class="table-card">
+        <div class="table-head">
+          <div>
+            <h3>Tabela operacional</h3>
+            <p id="tableInfo">Exibindo registros da planilha selecionada.</p>
+          </div>
+          <div class="table-head-right">
+            <div class="badge-info" id="recordCountBadge">0 registro(s)</div>
+            <div class="badge-soft">Clique nos cabeçalhos para ordenar</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="thead"></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <button class="btn gray" id="btnPrev">Anterior</button>
+          <span class="page-text" id="pageText">Página 1 de 1</span>
+          <button class="btn gray" id="btnNext">Próxima</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <header>
+        <div>
+          <h3 id="modalTitle">Editar registro</h3>
+          <p>Use listas suspensas quando houver opções conhecidas na própria planilha.</p>
+        </div>
+        <button class="close-btn" id="btnCloseModal">×</button>
+      </header>
+      <div class="modal-body">
+        <div class="form-grid" id="formGrid"></div>
+      </div>
+      <footer>
+        <button class="btn gray" id="btnCancelarEdicao">Cancelar</button>
+        <button class="btn blue" id="btnSalvarEdicao">Salvar registro</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

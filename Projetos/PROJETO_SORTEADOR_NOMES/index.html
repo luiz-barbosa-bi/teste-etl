@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorteador de Nomes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="painel-esquerdo">
+      <div class="topo">
+        <h1 class="titulo">Sorteador de Nomes</h1>
+        <p class="subtitulo">Realize o sorteio com leitura em voz alta e controle da ordem dos nomes sorteados.</p>
+      </div>
+
+      <div class="resultado-nome">
+        <span class="resultado-label">Nome sorteado</span>
+        <h2 id="nome-sorteado">Clique em “Sortear nome”</h2>
+      </div>
+
+      <div class="status-cards">
+        <div class="status-card">
+          <span class="status-titulo">Total de nomes</span>
+          <strong id="total-nomes">0</strong>
+        </div>
+
+        <div class="status-card">
+          <span class="status-titulo">Restantes para sortear</span>
+          <strong id="nomes-restantes">0</strong>
+        </div>
+
+        <div class="status-card">
+          <span class="status-titulo">Já sorteados</span>
+          <strong id="nomes-sorteados">0</strong>
+        </div>
+      </div>
+
+      <div class="acoes-botoes">
+        <button id="btn-sortear" class="botao botao-primario" type="button">
+          Sortear nome
+        </button>
+
+        <button id="btn-reiniciar" class="botao botao-secundario" type="button">
+          Novo sorteio
+        </button>
+      </div>
+
+      <div class="bloco-lista">
+        <h3>Ordem dos sorteados</h3>
+        <div class="lista-sorteados">
+          <ul id="lista-sorteados"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="painel-direito">
+      <div class="painel-visual">
+        <img src="img/bg.png" alt="Logo" class="logo-central" />
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
