@@ -1,0 +1,25 @@
+# Bibliotecas principais
+pandas
+numpy
+sqlalchemy
+pyodbc
+requests
+
+# Manipulação de arquivos Excel
+openpyxl
+xlrd
+xlsxwriter
+
+# Utilitários de ETL
+fuzzywuzzy
+python-Levenshtein
+
+# Automação e integração Windows
+pywin32
+
+# Visualização (caso use gráficos)
+matplotlib
+
+# Jupyter para notebooks
+ipykernel
+notebook

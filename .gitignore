@@ -23,3 +23,6 @@ build/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# ETLs
+ETLs/ETL_bkp_binario.ipynb
