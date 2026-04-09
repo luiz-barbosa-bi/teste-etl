@@ -15,6 +15,11 @@ SETORES_NAO_APARECER_APOS_20260131 = {
     "CONSELHO DIRETOR": "2025-12-31 00:00:00"
 }
 
+# Parâmetro padrão para setor não aparecer antes da data definida.
+SETORES_NAO_APARECER_ANTES = {
+    "BPO CONTABIL": "2026-04-01 00:00:00",
+}
+
 # Explicação de uso:
 # Este arquivo contém as exceções de auditoria para os items da auditoria, expandidos e agrupados.
 # Caso adicione um nome e uma data na exceção expandida, o status da tarefa será alterado para conformidade.
@@ -33,6 +38,7 @@ aud_2_excecoes_expandido = {
     # "ELIZABETH BALISTA": ["2025-10-15 00:00:00"],  # 26/03/2026
     # "OUTRO NOME": "YYYY-MM-DD",
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
@@ -40,6 +46,7 @@ aud_2_excecoes_expandido = {
 aud_2_excecoes_agrupado = {
     # "QUALIDADE": ["2026-01-01 00:00:00"]
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
@@ -48,6 +55,7 @@ aud_3_excecoes_expandido = {
     # "MAYARA GAMA": ["2025-04-02 00:00:00"], 
     # "ALESSANDRA ALMEIDA": [{"DATA": "2025-05-12 00:00:00", "ID": "100842.0"}, "2025-07-04 00:00:00"]
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
     }
@@ -56,17 +64,20 @@ aud_3_excecoes_agrupado = {
     # "PROJETOS ESPECIAIS": ["2025-12-01 00:00:00", "2025-07-01 00:00:00"],
     # "GERAÇAO DE DEMANDAS": ["2025-01-01 00:00:00"]
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
 
 aud_4_excecoes_expandido = {
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
 aud_4_excecoes_agrupado = {
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
@@ -75,6 +86,7 @@ aud_5_excecoes_expandido = {
     # "MARIA MURAO": ["2025-01-23 00:00:00"],
     # "GABRIEL SILVA": ["2025-03-05 00:00:00"],
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
@@ -82,17 +94,21 @@ aud_5_excecoes_agrupado = {
     # "PROJETOS ESPECIAIS": ["2026-03-01 00:00:00"],
     # "AUTOMAÇOES OPERACIONAIS": ["2025-09-01 00:00:00"]
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
 
+# Expandido: sem setor_nao_aparecer_apos (a remoção por setor/data esvaziava AUD_6_EXP em 2026+).
+# O agrupado (aud_6_excecoes_agrupado) mantém a mesma regra global de setores.
 aud_6_excecoes_expandido = {
     "__PARAMS__": {
-        "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
     },
 }
 aud_6_excecoes_agrupado = {
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
@@ -100,23 +116,27 @@ aud_6_excecoes_agrupado = {
 aud_7_excecoes_expandido = {
     # "RAÍZA FACCHINI": [{"DATA": "2025-03-28 00:00:00", "ID": "89262"}]
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
     }
 aud_7_excecoes_agrupado = {
     # "CONTAS A PAGAR": ["2025-01-01 00:00:00"]
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
     }
 
 aud_8_excecoes_expandido = {
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
 aud_8_excecoes_agrupado = {
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
@@ -124,20 +144,23 @@ aud_8_excecoes_agrupado = {
 aud_9_excecoes_expandido = {
     # "ALESSANDRA DE ALMEIDA": ["2025-01-14 00:00:00", "2025-01-15 00:00:00", "2025-01-16 00:00:00"],
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
+        "conformidade_geral_periodo": ("2026-01-01", "2026-01-05")
     },
 }
 aud_9_excecoes_agrupado = {
     # "AUTOMAÇOES OPERACIONAIS": ["2026-01-01 00:00:00"]
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
-        "conformidade_geral_periodo": ("2026-01-01", "2026-01-05")
     },
 }
 
 aud_10_excecoes_expandido = {
     "THAIS MARTINS": ["2026-02-02 00:00:00", "2025-02-03 00:00:00", "2025-02-04 00:00:00"],
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "conformidade_geral_periodo": ("2025-12-20", "2026-01-13"),
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
@@ -145,6 +168,7 @@ aud_10_excecoes_expandido = {
 aud_10_excecoes_agrupado = {
     # "AUTOMAÇOES OPERACIONAIS": ["2026-03-01 00:00:00"],
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "conformidade_geral_periodo": ("2026-01-05", "2026-01-13"),
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
@@ -153,12 +177,14 @@ aud_10_excecoes_agrupado = {
 aud_14_excecoes_expandido = {
     "THAIS MARTINS": ["2026-02-02 00:00:00", "2025-02-03 00:00:00", "2025-02-04 00:00:00"],
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
 aud_14_excecoes_agrupado = {
     # "AUTOMAÇOES OPERACIONAIS": ["2025-12-01 00:00:00"],
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
@@ -166,12 +192,14 @@ aud_14_excecoes_agrupado = {
 aud_15_excecoes_expandido = {
     "THAIS MARTINS": ["2026-02-02 00:00:00", "2026-02-03 00:00:00", "2026-02-04 00:00:00"],
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
 aud_15_excecoes_agrupado = {
     # "AUTOMAÇOES OPERACIONAIS": ["2026-01-01 00:00:00"],
     "__PARAMS__": {
+        "setor_nao_aparecer_antes": SETORES_NAO_APARECER_ANTES,
         "setor_nao_aparecer_apos": SETORES_NAO_APARECER_APOS_20260131,
     },
 }
@@ -209,7 +237,13 @@ aud_15_excecoes_agrupado = {
 #    Exemplo:
 #    {"SETOR X": "2026-01-01"}
 #
-# 3) conformidade_geral_periodo:
+# 3) setor_nao_aparecer_antes:
+#    Define a data mínima para o setor existir na auditoria.
+#    Antes dessa data, as linhas do setor são removidas do dataframe.
+#    Exemplo:
+#    {"SETOR X": "2025-04-01"}
+#
+# 4) conformidade_geral_periodo:
 #    Janela de conformidade geral da auditoria. Tudo dentro do intervalo recebe
 #    status_destino (apenas quando estiver em status_origem).
 #    Formatos aceitos:
@@ -243,6 +277,7 @@ def _aplicar_regras_temporais_setor(
     status_origem: str,
     status_destino: str,
     setor_somente_apos: dict | None = None,
+    setor_nao_aparecer_antes: dict | None = None,
     setor_nao_aparecer_apos: dict | None = None,
     conformidade_geral_periodo: tuple | list | dict | None = None,
 ) -> pd.DataFrame:
@@ -263,6 +298,22 @@ def _aplicar_regras_temporais_setor(
                 & df[col_status].eq(status_origem)
             )
             df.loc[mask, col_status] = status_destino
+
+    if setor_df is not None and setor_nao_aparecer_antes:
+        mask_remover = pd.Series(False, index=df.index)
+        for setor, data_inicio in setor_nao_aparecer_antes.items():
+            dt_inicio = pd.to_datetime(data_inicio, errors="coerce")
+            if pd.isna(dt_inicio):
+                continue
+            mask = (
+                setor_df.eq(str(setor).strip().upper())
+                & datas_df.lt(dt_inicio.normalize())
+            )
+            mask_remover = mask_remover | mask
+        if mask_remover.any():
+            df = df.loc[~mask_remover].copy()
+            datas_df = _normalizar_data(df[col_data])
+            setor_df = _normalizar_texto(df[col_setor]) if col_setor in df.columns else None
 
     if setor_df is not None and setor_nao_aparecer_apos:
         mask_remover = pd.Series(False, index=df.index)
@@ -316,6 +367,7 @@ def aplicar_excecoes_expandido(
     col_id: str | None = None,
     col_setor: str = "SETOR",
     setor_somente_apos: dict | None = None,
+    setor_nao_aparecer_antes: dict | None = None,
     setor_nao_aparecer_apos: dict | None = None,
     conformidade_geral_periodo: tuple | list | dict | None = None,
 ) -> pd.DataFrame:
@@ -331,9 +383,15 @@ def aplicar_excecoes_expandido(
 
     params, excecoes_regras = _extrair_parametros_excecao(excecoes)
 
-    setor_somente_apos = setor_somente_apos or params.get("setor_somente_apos")
-    setor_nao_aparecer_apos = setor_nao_aparecer_apos or params.get("setor_nao_aparecer_apos")
-    conformidade_geral_periodo = conformidade_geral_periodo or params.get("conformidade_geral_periodo")
+    # Usar `is None` para permitir dict vazio {} (desliga remoção por setor sem cair no __PARAMS__).
+    if setor_somente_apos is None:
+        setor_somente_apos = params.get("setor_somente_apos")
+    if setor_nao_aparecer_antes is None:
+        setor_nao_aparecer_antes = params.get("setor_nao_aparecer_antes", SETORES_NAO_APARECER_ANTES)
+    if setor_nao_aparecer_apos is None:
+        setor_nao_aparecer_apos = params.get("setor_nao_aparecer_apos")
+    if conformidade_geral_periodo is None:
+        conformidade_geral_periodo = params.get("conformidade_geral_periodo")
 
     df = _aplicar_regras_temporais_setor(
         df=df,
@@ -343,6 +401,7 @@ def aplicar_excecoes_expandido(
         status_origem=status_origem,
         status_destino=status_destino,
         setor_somente_apos=setor_somente_apos,
+        setor_nao_aparecer_antes=setor_nao_aparecer_antes,
         setor_nao_aparecer_apos=setor_nao_aparecer_apos,
         conformidade_geral_periodo=conformidade_geral_periodo,
     )
@@ -399,6 +458,7 @@ def aplicar_excecoes_agrupado(
     status_origem: str = "EM DIVERGENCIA",
     status_destino: str = "EM CONFORMIDADE",
     setor_somente_apos: dict | None = None,
+    setor_nao_aparecer_antes: dict | None = None,
     setor_nao_aparecer_apos: dict | None = None,
     conformidade_geral_periodo: tuple | list | dict | None = None,
 ) -> pd.DataFrame:
@@ -413,9 +473,14 @@ def aplicar_excecoes_agrupado(
 
     params, excecoes_regras = _extrair_parametros_excecao(excecoes)
 
-    setor_somente_apos = setor_somente_apos or params.get("setor_somente_apos")
-    setor_nao_aparecer_apos = setor_nao_aparecer_apos or params.get("setor_nao_aparecer_apos")
-    conformidade_geral_periodo = conformidade_geral_periodo or params.get("conformidade_geral_periodo")
+    if setor_somente_apos is None:
+        setor_somente_apos = params.get("setor_somente_apos")
+    if setor_nao_aparecer_antes is None:
+        setor_nao_aparecer_antes = params.get("setor_nao_aparecer_antes", SETORES_NAO_APARECER_ANTES)
+    if setor_nao_aparecer_apos is None:
+        setor_nao_aparecer_apos = params.get("setor_nao_aparecer_apos")
+    if conformidade_geral_periodo is None:
+        conformidade_geral_periodo = params.get("conformidade_geral_periodo")
 
     df = _aplicar_regras_temporais_setor(
         df=df,
@@ -425,6 +490,7 @@ def aplicar_excecoes_agrupado(
         status_origem=status_origem,
         status_destino=status_destino,
         setor_somente_apos=setor_somente_apos,
+        setor_nao_aparecer_antes=setor_nao_aparecer_antes,
         setor_nao_aparecer_apos=setor_nao_aparecer_apos,
         conformidade_geral_periodo=conformidade_geral_periodo,
     )
@@ -460,4 +526,46 @@ def aplicar_excecoes_agrupado(
             )
             df.loc[mask, col_status] = status_destino
 
+    return df
+
+
+def linhas_afetadas_setor_nao_aparecer_apos(
+    df: pd.DataFrame,
+    setor_nao_aparecer_apos: dict | None,
+    col_setor: str = "SETOR",
+    col_data: str = "DATA",
+) -> pd.DataFrame:
+    """
+    Debug: linhas que seriam removidas por `setor_nao_aparecer_apos`
+    (mesma regra de _aplicar_regras_temporais_setor: DATA > limite).
+    Útil para explicar sumiço de setores no agrupado mensal (ex.: fev/mar após 2026-01-31).
+    """
+    if df is None or df.empty or not setor_nao_aparecer_apos:
+        return pd.DataFrame()
+
+    datas_df = pd.to_datetime(df[col_data], errors="coerce").dt.normalize()
+    setor_df = df[col_setor].fillna("").astype(str).str.strip().str.upper()
+
+    mask_remover = pd.Series(False, index=df.index)
+    for setor, data_limite in setor_nao_aparecer_apos.items():
+        dt_limite = pd.to_datetime(data_limite, errors="coerce")
+        if pd.isna(dt_limite):
+            continue
+        mask = setor_df.eq(str(setor).strip().upper()) & datas_df.gt(
+            dt_limite.normalize()
+        )
+        mask_remover = mask_remover | mask
+
+    return df.loc[mask_remover].copy()
+
+
+# -------------------------------------------------
+def preparar_expandido_para_banco(df):
+    if df is None or df.empty or "STATUS" not in df.columns:
+        return df
+    df = df.copy()
+    df["STATUS"] = df["STATUS"].astype(str).str.strip().str.upper()
+    df = df[df["STATUS"] == "EM DIVERGENCIA"].copy()
+    if not df.empty:
+        df["STATUS"] = "EM DIVERGENCIA"
     return df
